@@ -1,0 +1,55 @@
+name: Send Task Notifications
+
+# Sends a push notification when a task is assigned. Runs every 5 minutes.
+# This repo is PUBLIC on purpose: public repos get unlimited free GitHub Actions
+# minutes, so a 5-minute cadence costs nothing. It contains no app source code.
+#
+# Requires a repository secret named FIREBASE_SERVICE_ACCOUNT containing the full
+# contents of your Firebase service-account key file. Until it is added, the job
+# skips and stays green. See README.md.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - name: Check for the service-account secret
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::notice::FIREBASE_SERVICE_ACCOUNT secret is not set yet."
+            echo "Add it (repo Settings > Secrets and variables > Actions) to enable"
+            echo "automatic notifications. Skipping this run."
+          else
+            echo "Secret found — notifications enabled."
+          fi
+
+      - name: Checkout
+        if: env.SA != ''
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        if: env.SA != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        if: env.SA != ''
+        run: npm install
+
+      - name: Write service-account key
+        if: env.SA != ''
+        run: printf '%s' "$SA" > service-account.json
+
+      - name: Send notifications
+        if: env.SA != ''
+        run: node send.js
+
+      - name: Remove key
+        if: always()
+        run: rm -f service-account.json || true

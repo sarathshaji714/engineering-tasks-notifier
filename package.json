@@ -1,0 +1,11 @@
+{
+  "name": "engineering-tasks-notifier",
+  "description": "Free GitHub Actions sender for Engineering Tasks push notifications",
+  "private": true,
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0"
+  }
+}

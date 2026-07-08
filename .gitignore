@@ -1,0 +1,5 @@
+# NEVER commit the Firebase service-account key — it lives only as the
+# FIREBASE_SERVICE_ACCOUNT GitHub secret.
+service-account.json
+node_modules/
+package-lock.json
