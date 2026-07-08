@@ -42,8 +42,8 @@ Using **GitHub Desktop**: **File → Add local repository** → choose this
   (or right after you press **Run workflow** again).
 
 ## Notes
-- Works only for tasks created by the latest app version (which writes the
-  `notifiedAssignment` flag). Reinstall the newest APK.
-- Only new **assignments** are notified (not comments) in this version.
+- Works only for tasks/comments created by the latest app version (which writes
+  the flags this reads). Reinstall the newest APK.
+- Notifies on new **task assignments** and new **comments**.
 - 100% free: public-repo Actions minutes are unlimited, and Firebase Cloud
   Messaging is free.
