@@ -97,15 +97,21 @@ async function notifyComments() {
 
     for (const c of comments.docs) {
       const cm = c.data();
-      const recipients = participants.filter(
+      const mentions = cm.mentions || [];
+      // Notify task participants AND anyone @mentioned (even non-participants).
+      const recipients = [...new Set([...participants, ...mentions])].filter(
         (uid) => uid && uid !== cm.authorId,
       );
       if (freshMs(cm.createdAt) >= now - SEND_WINDOW_MS && recipients.length) {
         for (const uid of recipients) {
-          sent += await pushToUser(uid,
-            `New comment on ${task.title || "a task"}`,
-            cm.text || "",
-            { taskId: taskDoc.id, type: "comment" });
+          const isMention = mentions.includes(uid);
+          const title = isMention
+            ? `${cm.authorName || "Someone"} mentioned you`
+            : `New comment on ${task.title || "a task"}`;
+          sent += await pushToUser(uid, title, cm.text || "", {
+            taskId: taskDoc.id,
+            type: isMention ? "mention" : "comment",
+          });
         }
       }
       await c.ref.update({ notified: true });
