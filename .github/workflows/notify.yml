@@ -30,11 +30,11 @@ jobs:
 
       - name: Checkout
         if: env.SA != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node
         if: env.SA != ''
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "20"
 
